@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --color-azure-50: #f0fbff;
+  --color-azure-100: #e0f6fe;
+  --color-azure-200: #baeaff;
+  --color-azure-300: #7dd9ff;
+  --color-azure-400: #38bdf8;
+  --color-azure-500: #006f84;
+  --color-azure-600: #0284c7;
+  --color-azure-700: #0369a1;
+  --color-azure-800: #075985;
+  --color-azure-900: #0c4a6e;
+  --color-azure-950: #082f49;
+
+  --color-accent-50: #fdf8f0;
+  --color-accent-100: #faecd9;
+  --color-accent-200: #f4d5b2;
+  --color-accent-300: #edb767;
+  --color-accent-400: #e69941;
+  --color-accent-500: #df7c22;
+  --color-accent-600: #d0611b;
+  --color-accent-700: #ad4918;
+  --color-accent-800: #8b3b1a;
+  --color-accent-900: #6f3218;
+  --color-accent-950: #3c180a;
+
+  --animate-float-slow: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* Base styles */
+body {
+  background-color: #050505;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Subtle grid background */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+}
+
+/* Gradient border effect */
+.border-gradient-azure {
+  position: relative;
+}
+.border-gradient-azure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background: linear-gradient(135deg, rgba(0, 111, 132, 0.5), rgba(0, 111, 132, 0.1), transparent);
+  pointer-events: none;
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 20px rgba(0, 111, 132, 0.5);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+/* Selection */
+::selection {
+  background: rgba(0, 111, 132, 0.3);
+  color: #baeaff;
+}
+
+/* Spinning animation for conic gradient button */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 4s linear infinite;
+}
+
+/* Dash animation for SVG */
+@keyframes dash-flow {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-dash {
+  animation: dash-flow 5s linear infinite;
+}
+.animate-dash-reverse {
+  animation: dash-flow 5s linear infinite reverse;
+}
+
+/* Counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Marquee animations */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.animate-marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+
+/* Spinning conic-gradient border for images */
+.glow-border {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 1px;
+}
+.glow-border > .glow-spinner {
+  position: absolute;
+  inset: -100%;
+  animation: spin-slow 4s linear infinite;
+  background: conic-gradient(from 90deg at 50% 50%, transparent 0%, transparent 75%, #006f84 100%);
+}
+.glow-border > .glow-content {
+  position: relative;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.animate-count-up {
+  animation: count-up 0.6s ease-out forwards;
+}
